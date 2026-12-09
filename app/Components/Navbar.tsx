@@ -45,7 +45,7 @@ const Navbar = () => {
       {/* Left: name + profession */}
       <Link href="/Home">
         <Flex direction="row">
-          <Image src="/logo.png" alt="Parham logo" width={120} height={30} />
+          <Image src="/logo1.png" alt="Parham logo" width={120} height={30} />
           <Flex direction="column" display={{ initial: "none", sm: "flex" }}>
             <Text size="4" weight="bold">
               Parham Abdol Mohammadi

@@ -1,9 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, DownloadIcon } from "@radix-ui/react-icons";
-import portrait from "../../public/my-animated-pic.png";
+import ParticlePortrait from "./ParticlePortrait";
 
-const skills = ["Python", "TypeScript", "PostgreSQL"];
+const skills = ["Full Stack Developer", "ML", "Data Analyst"];
 
 const Hero = () => {
   return (
@@ -11,7 +10,7 @@ const Hero = () => {
       {/* Soft cyan glow in the background */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-125 w-225 -translate-x-1/2 rounded-full bg-brand/10 blur-3xl"
       />
 
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-12 sm:pt-16 md:grid-cols-2 md:gap-12 md:pt-12">
@@ -25,7 +24,7 @@ const Hero = () => {
           {/* Name */}
           <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
             Hi, I&apos;m{" "}
-            <span className="bg-gradient-to-r from-brand to-brand-deep bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-brand to-brand-deep bg-clip-text text-transparent">
               Parham Abdolmohammadi
             </span>
           </h1>
@@ -70,29 +69,16 @@ const Hero = () => {
         </div>
 
         {/* Picture (on top on mobile, on the right on desktop) */}
-        <div className="relative order-1 mx-auto w-full max-w-[280px] sm:max-w-sm md:order-2 md:mx-0 md:max-w-md md:self-end md:justify-self-end lg:max-w-lg">
+        <div className="relative order-1 mx-auto w-full max-w-70 sm:max-w-sm md:order-2 md:mx-0 md:max-w-md md:self-end md:justify-self-end lg:max-w-lg">
           {/* Cyan glow behind the picture */}
           <div
             aria-hidden
             className="absolute inset-x-[10%] top-[15%] bottom-[10%] -z-10 rounded-full bg-brand/20 blur-3xl"
           />
-          {/* The picture file has ~20% empty space above the head.
-              This box has the shape of the picture *without* that strip,
-              and object-bottom keeps the person while trimming the top. */}
-          <div className="aspect-[1091/1150] overflow-hidden">
-            <Image
-              src={portrait}
-              alt="Portrait of Parham Abdolmohammadi"
-              preload
-              sizes="(min-width: 1024px) 512px, (min-width: 768px) 448px, 384px"
-              className="h-full w-full object-cover object-bottom"
-              // Fade the bottom edge into the page instead of a hard cut
-              style={{
-                maskImage:
-                  "linear-gradient(to bottom, black 70%, transparent 100%)",
-              }}
-            />
-          </div>
+          {/* Portrait made of dots that scatter under the mouse or finger.
+              It trims the empty space above the head by itself, and on
+              phones it downloads a smaller copy of the picture. */}
+          <ParticlePortrait />
         </div>
       </div>
     </section>
