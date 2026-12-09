@@ -3,6 +3,7 @@ import Hero from "../Components/Hero";
 import AboutPage from "../Components/AboutPage";
 import Skills from "../Components/Skills";
 import Experience from "../Components/Experience";
+import Contact from "../Components/Contact";
 
 const HomePage = () => {
   return (
@@ -11,6 +12,7 @@ const HomePage = () => {
       <Skills />
       <Experience />
       <AboutPage />
+      <Contact />
     </div>
   );
 };

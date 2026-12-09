@@ -9,6 +9,8 @@
   --brand: #29bde3; /* bright cyan glow */
   --brand-deep: #0e88b4; /* deeper cyan */
   --brand-foreground: #021018; /* dark text for on top of cyan */
+  --logo-from: #0076fa; /* logo gradient: blue (left) */
+  --logo-to: #00e7fb; /* logo gradient: cyan (right) */
 }
 
 @theme inline {
@@ -18,6 +20,8 @@
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
   --color-brand-foreground: var(--brand-foreground);
+  --color-logo-from: var(--logo-from);
+  --color-logo-to: var(--logo-to);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
