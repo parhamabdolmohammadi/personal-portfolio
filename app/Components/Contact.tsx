@@ -6,17 +6,7 @@ import {
   LinkedInLogoIcon,
   MobileIcon,
 } from "@radix-ui/react-icons";
-
-// ---- Fill these in. ----
-// Anything left empty ("") is hidden on the live site. While you run
-// `npm run dev`, empty ones show as dimmed reminders so you don't forget.
-const contact = {
-  email: "parham.abdo@gmail.com",
-  phone: "+1 778 682 2060",
-  whatsapp: "+1 778 682 2060",
-  github: "parhamabdolmohammadi",
-  linkedin: "parham-abdolmohammadi", // the part after linkedin.com/in/
-};
+import { contact } from "./contactData";
 
 type Method = {
   label: string;
