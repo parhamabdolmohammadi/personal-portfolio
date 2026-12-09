@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowRightIcon, DownloadIcon } from "@radix-ui/react-icons";
 import ParticlePortrait from "./ParticlePortrait";
+import Stars from "./Stars";
+import { topSkills } from "./skillsData";
 
-const skills = ["Full Stack Developer", "ML", "Data Analyst"];
+const skills = ["Junior Full Stack Developer", "Junior ML"];
 
 const Hero = () => {
   return (
@@ -48,6 +50,24 @@ const Hero = () => {
             ))}
           </ul>
 
+          {/* Top skills (marked `top: true` in skillsData.ts) */}
+          <div className="mt-6 flex w-full flex-col items-center gap-3 md:items-start">
+            <p className="text-xs font-medium tracking-widest text-foreground/50 uppercase">
+              Top skills
+            </p>
+            <ul className="flex max-w-xl flex-wrap justify-center gap-2 md:justify-start">
+              {topSkills.map((skill) => (
+                <li
+                  key={skill.name}
+                  className="flex items-center gap-2 rounded-lg border border-foreground/10 bg-surface/60 px-3 py-1 text-sm text-foreground/80"
+                >
+                  {skill.name}
+                  <Stars count={skill.stars} className="text-[10px]" />
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Buttons */}
           <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link
@@ -69,7 +89,7 @@ const Hero = () => {
         </div>
 
         {/* Picture (on top on mobile, on the right on desktop) */}
-        <div className="relative order-1 mx-auto w-full max-w-70 sm:max-w-sm md:order-2 md:mx-0 md:max-w-md md:self-end md:justify-self-end lg:max-w-lg">
+        <div className="relative order-1 mx-auto w-full max-w-70 sm:max-w-sm md:order-2 md:mx-0 md:max-w-md md:self-center md:justify-self-end lg:max-w-lg">
           {/* Cyan glow behind the picture */}
           <div
             aria-hidden

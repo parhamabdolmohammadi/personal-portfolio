@@ -31,3 +31,21 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+/* Skills cards (<details>): slide open and closed smoothly in browsers
+   that support it; others just open and close instantly. */
+@supports (interpolate-size: allow-keywords) {
+  .skill-card {
+    interpolate-size: allow-keywords;
+  }
+  .skill-card::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  .skill-card[open]::details-content {
+    block-size: auto;
+  }
+}
