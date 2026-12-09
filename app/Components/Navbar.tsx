@@ -112,7 +112,7 @@ const DesktopNav = () => {
       <Link
         href={contact.href}
         onClick={() => onClick(contact.href)}
-        className="flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90 active:opacity-80"
+        className="flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-medium text-brand-foreground shadow-sm transition-opacity hover:opacity-90 active:opacity-80"
       >
         <EnvelopeClosedIcon width="16" height="16" />
         {contact.label}
@@ -147,7 +147,7 @@ const MobileMenu = () => {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 rounded-xl bg-brand px-4 py-2 font-medium text-white transition-opacity hover:opacity-90 active:opacity-80"
+          className="flex items-center gap-2 rounded-xl bg-brand px-4 py-2 font-medium text-brand-foreground transition-opacity hover:opacity-90 active:opacity-80"
         >
           <HamburgerMenuIcon width="18" height="18" />
           Menu

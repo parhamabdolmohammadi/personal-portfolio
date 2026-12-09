@@ -1,27 +1,33 @@
 @import "tailwindcss";
 
+/* Site colors, taken from public/my-animated-pic.png:
+   deep navy background, light blue-white text, glowing cyan accent. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020b14; /* darkest navy in the picture */
+  --surface: #062033; /* slightly lighter navy for cards/panels */
+  --foreground: #e3f2f8; /* soft blue-white text */
+  --brand: #29bde3; /* bright cyan glow */
+  --brand-deep: #0e88b4; /* deeper cyan */
+  --brand-foreground: #021018; /* dark text for on top of cyan */
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --color-brand: #af3b07; /* logo color */
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-foreground: var(--brand-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }

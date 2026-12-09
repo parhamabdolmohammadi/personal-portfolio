@@ -28,7 +28,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Theme>
+        {/* Dark Radix theme with a cyan accent to match the site colors.
+            hasBackground={false} lets the navy body background show through. */}
+        <Theme
+          appearance="dark"
+          accentColor="cyan"
+          grayColor="slate"
+          hasBackground={false}
+        >
           <Navbar />
           {children}
         </Theme>
