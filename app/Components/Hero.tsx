@@ -20,7 +20,10 @@ const roles = ["Junior Full-Stack Developer", "Machine Learning"];
 
 // Short credentials with an icon each.
 const credentials = [
-  { icon: ReaderIcon, text: "BCIT Computer Systems Technology graduate" },
+  {
+    icon: ReaderIcon,
+    text: "BCIT Computer Systems Technology, AI & ML Option, with Distinction",
+  },
   { icon: CheckCircledIcon, text: "AWS Certified Cloud Practitioner" },
 ];
 

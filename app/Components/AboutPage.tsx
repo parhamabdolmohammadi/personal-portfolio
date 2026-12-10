@@ -3,7 +3,11 @@ import aboutPhoto from "../../public/about-me.png";
 
 // Short facts shown next to the bio.
 const facts = [
-  { label: "Education", value: "BCIT, Computer Systems Technology" },
+  {
+    label: "Education",
+    value:
+      "BCIT Computer Systems Technology, AI & ML Option (with Distinction)",
+  },
   { label: "Certification", value: "AWS Certified Cloud Practitioner" },
   {
     label: "Focus",
