@@ -95,8 +95,17 @@ export default function ParticlePortrait({
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 0);
-    renderer.domElement.style.display = "block";
+    // The canvas always fills its box (never a fixed pixel width), so the
+    // box, and the page around it, can shrink and grow freely.
+    renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
     container.appendChild(renderer.domElement);
+
+    // Dots are made for the box size at load time. If the box later changes
+    // size (window resized, phone rotated), the picture scales with it and
+    // the dots grow or shrink by the same amount.
+    let builtWidth = 0;
+    let baseDotSize = 1;
+    let material: THREE.PointsMaterial | undefined;
 
     const resize = () => {
       const w = container.clientWidth;
@@ -106,7 +115,10 @@ export default function ParticlePortrait({
       camera.left = -worldWidth / 2;
       camera.right = worldWidth / 2;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      // `false`: only the drawing size changes; the CSS size stays 100%.
+      renderer.setSize(w, h, false);
+      if (material && builtWidth)
+        material.size = baseDotSize * (w / builtWidth);
       renderer.render(scene, camera);
     };
     const resizeObserver = new ResizeObserver(resize);
@@ -144,7 +156,6 @@ export default function ParticlePortrait({
 
     // ---------- Build the dots from the picture ----------
     let geometry: THREE.BufferGeometry | undefined;
-    let material: THREE.PointsMaterial | undefined;
 
     // Download a copy sized for this box: small on phones, larger on desktop.
     const image = new Image();
@@ -169,7 +180,9 @@ export default function ParticlePortrait({
 
       const isVisible = (x: number, y: number) => {
         const i = (y * width + x) * 4;
-        return data[i + 3] >= 20 && Math.max(data[i], data[i + 1], data[i + 2]) > 8;
+        return (
+          data[i + 3] >= 20 && Math.max(data[i], data[i + 1], data[i + 2]) > 8
+        );
       };
 
       // Find the part of the picture that actually has something in it,
@@ -197,7 +210,17 @@ export default function ParticlePortrait({
       if (!smallContext) return;
       smallContext.imageSmoothingEnabled = true;
       smallContext.imageSmoothingQuality = "high";
-      smallContext.drawImage(image, 0, top, width, cropHeight, 0, 0, cols, rows);
+      smallContext.drawImage(
+        image,
+        0,
+        top,
+        width,
+        cropHeight,
+        0,
+        0,
+        cols,
+        rows,
+      );
       const pixels = smallContext.getImageData(0, 0, cols, rows).data;
 
       // Size of one dot in the scene, and where the picture sits:
@@ -236,12 +259,17 @@ export default function ParticlePortrait({
 
       geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.BufferAttribute(current, 3));
-      geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+      geometry.setAttribute(
+        "color",
+        new THREE.Float32BufferAttribute(colors, 3),
+      );
 
+      // Just a touch bigger than the gap between dots, so they meet
+      // without blurring into each other.
+      baseDotSize = (1 / DOTS_PER_PIXEL) * 1.15;
+      builtWidth = boxWidthPx;
       material = new THREE.PointsMaterial({
-        // Just a touch bigger than the gap between dots, so they meet
-        // without blurring into each other.
-        size: (1 / DOTS_PER_PIXEL) * 1.15,
+        size: baseDotSize,
         sizeAttenuation: false,
         vertexColors: true,
         transparent: true,
@@ -264,7 +292,9 @@ export default function ParticlePortrait({
       let previousTime = 0;
 
       const animate = (time: number) => {
-        const dt = previousTime ? Math.min((time - previousTime) / 1000, 0.03) : 0.016;
+        const dt = previousTime
+          ? Math.min((time - previousTime) / 1000, 0.03)
+          : 0.016;
         previousTime = time;
         const damping = Math.pow(0.9, dt * 60);
         let fastest = 0;
@@ -279,7 +309,8 @@ export default function ParticlePortrait({
           const dx = x - pointerX;
           const dy = y - pointerY;
           const distanceSquared = dx * dx + dy * dy;
-          const nearPointer = pointerInside && distanceSquared < pushRadiusSquared;
+          const nearPointer =
+            pointerInside && distanceSquared < pushRadiusSquared;
 
           // Most dots are resting at home and far from the pointer:
           // skip them, so lots of dots stay fast.
@@ -377,7 +408,7 @@ export default function ParticlePortrait({
       ref={containerRef}
       role="img"
       aria-label={alt}
-      className="w-full touch-pan-y"
+      className="w-full min-w-0 touch-pan-y"
       style={{
         aspectRatio,
         // Fade the bottom edge into the page instead of a hard cut

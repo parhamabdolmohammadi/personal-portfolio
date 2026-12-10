@@ -63,7 +63,7 @@ const Hero = () => {
 
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-12 sm:pt-16 md:grid-cols-2 md:gap-12 md:pt-12">
         {/* Text (below the picture on mobile, on the left on desktop) */}
-        <div className="order-2 flex flex-col items-center pb-16 text-center md:order-1 md:items-start md:py-16 md:text-left">
+        <div className="order-2 flex min-w-0 flex-col items-center pb-16 text-center md:order-1 md:items-start md:py-16 md:text-left">
           {/* Small label */}
           <p className="rounded-full border border-brand/30 bg-brand/10 px-4 py-1 text-sm font-medium text-brand">
             Software Developer
@@ -86,7 +86,7 @@ const Hero = () => {
                 {i > 0 && (
                   <span
                     aria-hidden
-                    className="mr-2 hidden text-brand sm:inline md:hidden lg:inline"
+                    className="mr-2 hidden text-brand min-[540px]:inline md:hidden lg:inline"
                   >
                     ·
                   </span>
@@ -190,8 +190,10 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Picture (on top on mobile, on the right on desktop) */}
-        <div className="relative order-1 mx-auto w-full max-w-70 sm:max-w-sm md:order-2 md:mx-0 md:max-w-md md:self-center md:justify-self-end lg:max-w-lg">
+        {/* Picture (on top on mobile, on the right on desktop). Its width
+            follows the screen: 85% of a phone screen (up to 384px), then
+            the full column on tablets and desktop. */}
+        <div className="relative order-1 mx-auto w-[85%] min-w-0 max-w-sm md:order-2 md:mx-0 md:w-full md:max-w-md md:self-center md:justify-self-end lg:max-w-lg">
           {/* Cyan glow behind the picture */}
           <div
             aria-hidden
