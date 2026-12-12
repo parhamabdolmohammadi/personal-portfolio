@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import ProjectCard from "../Components/ProjectCard";
+import Sensitive from "../Components/Sensitive";
 import { orderedProjects } from "../Components/projectsData";
 import { contact } from "../Components/contactData";
 
@@ -35,9 +36,11 @@ const ProjectsPage = () => {
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {orderedProjects.map((project) => (
-            <li key={project.slug}>
-              <ProjectCard project={project} />
-            </li>
+            <Sensitive key={project.slug} when={project.isSensitive}>
+              <li>
+                <ProjectCard project={project} />
+              </li>
+            </Sensitive>
           ))}
         </ul>
 

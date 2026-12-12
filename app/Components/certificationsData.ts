@@ -7,6 +7,7 @@ export type Certificate = {
   issuer: string;
   date: string;
   file: string;
+  isSensitive?: boolean; // only shown to visitors with the secret link
 };
 
 export type CertificateGroup = {
@@ -231,7 +232,12 @@ export const education = {
 // Professional certification, shown in its own highlighted card at the top.
 // The validation code is printed on the certificate so employers can check
 // it at the AWS verification page.
-export const featuredCertificate = {
+export const featuredCertificate: Certificate & {
+  level: string;
+  expires: string;
+  verifyUrl: string;
+  validationCode: string;
+} = {
   title: "AWS Certified Cloud Practitioner",
   issuer: "Amazon Web Services",
   level: "Foundational",

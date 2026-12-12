@@ -15,7 +15,7 @@ import {
 } from "@radix-ui/react-icons";
 
 type Props = {
-  id: string; // section id, for links like /Home#projects
+  id: string; // section id, for links like /#projects
   eyebrow: string; // small label above the heading
   title: string;
   description: string;
@@ -114,7 +114,7 @@ const SliderSection = ({
           {items.map(({ key, node }) => (
             <li
               key={key}
-              className="w-full shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+              className="w-full shrink-0 snap-start empty:hidden sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
             >
               {node}
             </li>

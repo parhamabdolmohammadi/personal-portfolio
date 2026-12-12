@@ -1,5 +1,6 @@
 import ProjectCard from "./ProjectCard";
 import SliderSection from "./SliderSection";
+import Sensitive from "./Sensitive";
 import { orderedProjects } from "./projectsData";
 
 // Home page: projects in a sliding row.
@@ -11,7 +12,11 @@ const ProjectsSection = () => (
     description="Full-stack apps, machine learning, and client projects. Click a project for the details."
     items={orderedProjects.map((project) => ({
       key: project.slug,
-      node: <ProjectCard project={project} />,
+      node: (
+        <Sensitive when={project.isSensitive}>
+          <ProjectCard project={project} />
+        </Sensitive>
+      ),
     }))}
     seeAll={{ href: "/Projects", label: "See all projects" }}
   />

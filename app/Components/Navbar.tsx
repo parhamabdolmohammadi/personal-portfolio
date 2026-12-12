@@ -12,18 +12,18 @@ import {
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "/Home", label: "Home", description: "Back to the start" },
+  { href: "/", label: "Home", description: "Back to the start" },
   { href: "/Projects", label: "Projects", description: "Things I've built" },
   {
     href: "/Certifications",
     label: "Certifications",
     description: "Courses & credentials",
   },
-  { href: "/Home#about", label: "About", description: "Who I am" },
-  { href: "/Home#contact", label: "Contact", description: "Get in touch" },
+  { href: "/#about", label: "About", description: "Who I am" },
+  { href: "/#contact", label: "Contact", description: "Get in touch" },
 ];
 
-const contactHref = "/Home#contact";
+const contactHref = "/#contact";
 
 const Navbar = () => {
   return (
@@ -43,7 +43,7 @@ const Navbar = () => {
       />
 
       {/* Left: name + profession */}
-      <Link href="/Home">
+      <Link href="/">
         <Flex direction="row">
           <Image src="/logo1.png" alt="Parham logo" width={120} height={30} />
           <Flex direction="column" display={{ initial: "none", sm: "flex" }}>
@@ -69,7 +69,7 @@ const Navbar = () => {
 const DesktopNav = () => {
   const pathname = usePathname();
 
-  // Remembers the last link clicked, so links like "/Home#about" can be
+  // Remembers the last link clicked, so links like "/#about" can be
   // highlighted too (the URL's #part isn't part of the pathname).
   // `path` is the page that link goes to: if the user later moves to another
   // page (e.g. with the Back button), we fall back to matching the pathname.

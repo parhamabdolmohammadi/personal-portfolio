@@ -18,6 +18,7 @@ import {
   latestFiles,
 } from "../Components/certificationsData";
 import CertificateCard from "../Components/CertificateCard";
+import Sensitive from "../Components/Sensitive";
 
 export const metadata: Metadata = {
   title: "Certifications | Parham Abdolmohammadi",
@@ -299,12 +300,14 @@ const CertificationsPage = () => {
 
               <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.certificates.map((cert) => (
-                  <li key={cert.file}>
-                    <CertificateCard
-                      cert={cert}
-                      latest={latestFiles.has(cert.file)}
-                    />
-                  </li>
+                  <Sensitive key={cert.file} when={cert.isSensitive}>
+                    <li>
+                      <CertificateCard
+                        cert={cert}
+                        latest={latestFiles.has(cert.file)}
+                      />
+                    </li>
+                  </Sensitive>
                 ))}
               </ul>
             </section>

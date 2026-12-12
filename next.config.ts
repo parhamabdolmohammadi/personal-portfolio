@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // The home page lives at "/". Old /Home links (any letter case) go there.
+  async redirects() {
+    return [{ source: "/home", destination: "/", permanent: true }];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

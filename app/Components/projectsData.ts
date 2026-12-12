@@ -24,6 +24,7 @@ export type Project = {
   image?: string; // screenshot of the live site, in public/projects/
   demo?: { video: string; poster: string }; // demo recording, in public/demo/
   featured?: boolean;
+  isSensitive?: boolean; // only shown to visitors with the secret link
 };
 
 const gh = (repo: string) => `https://github.com/parhamabdolmohammadi/${repo}`;
@@ -186,6 +187,7 @@ export const projects: Project[] = [
   },
   {
     slug: "career-pathways",
+    isSensitive: true,
     title: "Career Pathway Dashboard",
     tagline:
       "Matches jobs, skills and education paths to a user's career goal, shown as dashboard widgets.",
@@ -269,6 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-dating-app",
+    isSensitive: true,
     title: "AI Dating App",
     tagline:
       "A dating app that uses a neural network to rank potential matches, then adjusts the order based on each user's dating preferences and the traits they care about most.",

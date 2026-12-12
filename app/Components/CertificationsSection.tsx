@@ -1,5 +1,6 @@
 import CertificateCard from "./CertificateCard";
 import SliderSection from "./SliderSection";
+import Sensitive from "./Sensitive";
 import {
   featuredCertificate,
   latestFiles,
@@ -22,7 +23,11 @@ const CertificationsSection = () => (
     description={`${ordered.length} certificates, from an AWS certification to courses in full-stack development, AI, design patterns, and algorithms.`}
     items={ordered.map((cert) => ({
       key: cert.file,
-      node: <CertificateCard cert={cert} latest={latestFiles.has(cert.file)} />,
+      node: (
+        <Sensitive when={cert.isSensitive}>
+          <CertificateCard cert={cert} latest={latestFiles.has(cert.file)} />
+        </Sensitive>
+      ),
     }))}
     seeAll={{ href: "/Certifications", label: "See all certifications" }}
   />
