@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import ProjectCard from "../Components/ProjectCard";
-import { projects } from "../Components/projectsData";
+import { orderedProjects } from "../Components/projectsData";
 import { contact } from "../Components/contactData";
 
 export const metadata: Metadata = {
@@ -9,11 +9,6 @@ export const metadata: Metadata = {
   description:
     "Things I've built: full-stack web apps, an AI help desk, an Android app and a board game AI.",
 };
-
-// Projects with a live demo first; each group keeps its newest-first order.
-const ordered = [...projects].sort(
-  (a, b) => Number(Boolean(b.live)) - Number(Boolean(a.live)),
-);
 
 const ProjectsPage = () => {
   return (
@@ -39,7 +34,7 @@ const ProjectsPage = () => {
         </header>
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {ordered.map((project) => (
+          {orderedProjects.map((project) => (
             <li key={project.slug}>
               <ProjectCard project={project} />
             </li>

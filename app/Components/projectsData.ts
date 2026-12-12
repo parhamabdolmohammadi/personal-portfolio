@@ -492,3 +492,8 @@ export const projects: Project[] = [
     repo: gh("1800_202330_BBY03"),
   },
 ];
+
+// Projects with a live demo first; each group keeps its newest-first order.
+export const orderedProjects = [...projects].sort(
+  (a, b) => Number(Boolean(b.live)) - Number(Boolean(a.live)),
+);
