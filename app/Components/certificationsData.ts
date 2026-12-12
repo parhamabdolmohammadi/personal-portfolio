@@ -246,3 +246,25 @@ export const allCertificates: Certificate[] = [
   featuredCertificate,
   ...certificateGroups.flatMap((group) => group.certificates),
 ];
+
+// "2026-12-04" or "2026-12" -> "Dec 2026". UTC so the month never shifts
+// by time zone.
+export const formatDate = (date: string) =>
+  new Date(
+    `${date.length === 7 ? `${date}-01` : date}T00:00:00Z`,
+  ).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+// Preview picture of each certificate, made from its PDF:
+// public/certificates/previews/<same name>.webp
+export const previewOf = (file: string) =>
+  `/certificates/previews/${file.replace(/\.pdf$/, ".webp")}`;
+
+// Newest first, for the "Latest" badge and the stats.
+export const newestFirst = [...allCertificates].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
+export const latestFiles = new Set(newestFirst.slice(0, 2).map((c) => c.file));

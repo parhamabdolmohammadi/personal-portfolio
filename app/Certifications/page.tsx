@@ -12,7 +12,12 @@ import {
   featuredCertificate as aws,
   allCertificates,
   certificateGroups,
+  formatDate,
+  previewOf,
+  newestFirst,
+  latestFiles,
 } from "../Components/certificationsData";
+import CertificateCard from "../Components/CertificateCard";
 
 export const metadata: Metadata = {
   title: "Certifications | Parham Abdolmohammadi",
@@ -20,22 +25,6 @@ export const metadata: Metadata = {
     "Courses I've completed in full-stack web development, AI development, design patterns, programming languages, data structures and algorithms, and databases.",
 };
 
-// "2026-12-04" or "2026-12" -> "Dec 2026". UTC so the month never shifts
-// by time zone.
-const formatDate = (date: string) =>
-  new Date(
-    `${date.length === 7 ? `${date}-01` : date}T00:00:00Z`,
-  ).toLocaleDateString("en-US", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-
-// Newest first, for the "Latest" badge and the stats.
-const newestFirst = [...allCertificates].sort((a, b) =>
-  b.date.localeCompare(a.date),
-);
-const latestFiles = new Set(newestFirst.slice(0, 2).map((c) => c.file));
 const firstYear = newestFirst.at(-1)?.date.slice(0, 4);
 
 const stats = [
@@ -50,11 +39,6 @@ const fanned = [
   "-translate-x-[22%] -translate-y-[42%] rotate-6",
   "-translate-x-1/2 -translate-y-1/2 rotate-0",
 ];
-
-// Preview picture of each certificate, made from its PDF:
-// public/certificates/previews/<same name>.webp
-const previewOf = (file: string) =>
-  `/certificates/previews/${file.replace(/\.pdf$/, ".webp")}`;
 
 // "Data structures & algorithms" -> "data-structures-algorithms" (for ids)
 const slug = (text: string) =>
@@ -316,53 +300,10 @@ const CertificationsPage = () => {
               <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.certificates.map((cert) => (
                   <li key={cert.file}>
-                    <a
-                      href={`/certificates/${cert.file}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex h-full flex-col rounded-2xl bg-surface/60 p-4 shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-brand/15"
-                    >
-                      {/* Certificate picture, zooms in slightly on hover */}
-                      <div className="relative aspect-720/565 overflow-hidden rounded-xl bg-white/5 shadow-md shadow-black/30">
-                        <Image
-                          src={previewOf(cert.file)}
-                          alt=""
-                          fill
-                          sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw"
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                        {latestFiles.has(cert.file) && (
-                          <span className="absolute top-2 right-2 rounded-full bg-linear-to-r from-logo-from to-logo-to px-2.5 py-0.5 text-xs font-semibold text-brand-foreground shadow-md">
-                            Latest
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="mt-4 leading-snug font-semibold">
-                        {cert.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-foreground/60">
-                        {cert.issuer}
-                      </p>
-
-                      <div className="mt-auto flex items-center justify-between pt-5 text-sm">
-                        <span className="flex items-center gap-1.5 text-foreground/60">
-                          <CalendarIcon width="14" height="14" aria-hidden />
-                          <time dateTime={cert.date}>
-                            {formatDate(cert.date)}
-                          </time>
-                        </span>
-                        <span className="flex items-center gap-1.5 font-medium text-brand">
-                          View certificate
-                          <ExternalLinkIcon
-                            width="14"
-                            height="14"
-                            aria-hidden
-                            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          />
-                        </span>
-                      </div>
-                    </a>
+                    <CertificateCard
+                      cert={cert}
+                      latest={latestFiles.has(cert.file)}
+                    />
                   </li>
                 ))}
               </ul>
