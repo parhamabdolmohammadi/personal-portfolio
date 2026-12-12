@@ -94,7 +94,7 @@ const Experience = () => {
                 }`}
               />
 
-              <article className="rounded-2xl border border-foreground/10 bg-surface/50 p-5 transition-colors hover:border-brand/30 sm:p-6">
+              <article className="rounded-2xl bg-surface/60 p-5 shadow-lg shadow-black/30 transition-[background-color,box-shadow] hover:bg-surface hover:shadow-xl hover:shadow-brand/15 sm:p-6">
                 {/* Role, company, dates */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
                   <div>
@@ -111,7 +111,7 @@ const Experience = () => {
                   </div>
                   <div className="flex shrink-0 items-center gap-2 text-sm text-foreground/60">
                     {job.current && (
-                      <span className="rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand">
+                      <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-medium text-brand">
                         Current
                       </span>
                     )}

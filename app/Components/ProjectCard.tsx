@@ -39,7 +39,7 @@ const CategoryIcon = ({
 const primaryButton =
   "flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-logo-from to-logo-to px-5 py-2.5 font-semibold text-brand-foreground transition-opacity hover:opacity-90";
 const secondaryButton =
-  "flex items-center justify-center gap-2 rounded-xl border border-foreground/20 px-5 py-2.5 font-medium transition-colors hover:border-brand/50 hover:bg-brand/5";
+  "flex items-center justify-center gap-2 rounded-xl bg-foreground/10 px-5 py-2.5 font-medium transition-colors hover:bg-foreground/15";
 
 const kindLabel = {
   Personal: "Personal project",
@@ -56,22 +56,19 @@ const ProjectCard = ({ project }: { project: Project }) => {
       <Dialog.Trigger>
         <button
           type="button"
-          className={`group h-full w-full cursor-pointer rounded-2xl text-left transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand ${
-            project.featured
-              ? "bg-linear-to-r from-logo-from to-logo-to p-px shadow-[0_0_40px_-12px] shadow-logo-to/50"
-              : ""
-          }`}
+          className="group h-full w-full cursor-pointer rounded-2xl text-left transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
         >
           <div
-            className={`flex h-full flex-col p-6 ${
+            // No borders: a filled panel with a soft shadow that glows on hover.
+            className={`flex h-full flex-col rounded-2xl p-6 shadow-lg shadow-black/30 transition-[background-color,box-shadow] duration-200 group-hover:shadow-xl group-hover:shadow-brand/15 ${
               project.featured
-                ? "rounded-[calc(1rem-1px)] bg-background/95"
-                : "rounded-2xl border border-foreground/10 bg-surface/50 transition-colors group-hover:border-brand/40 group-hover:bg-brand/5"
+                ? "bg-linear-to-b from-brand/20 to-surface/70 group-hover:from-brand/25"
+                : "bg-surface/60 group-hover:bg-surface"
             }`}
           >
             {/* Screenshot of the live site, or the demo video's cover */}
             {picture && (
-              <div className="relative mb-5 aspect-video overflow-hidden rounded-xl bg-foreground/5 ring-1 ring-foreground/10">
+              <div className="relative mb-5 aspect-video overflow-hidden rounded-xl bg-foreground/5 shadow-md shadow-black/30">
                 <Image
                   src={picture}
                   alt={`Screenshot of ${project.title}`}
@@ -93,7 +90,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                   </span>
                 )}
                 {project.live && (
-                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-emerald-300">
+                  <span className="flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-emerald-300">
                     <span
                       aria-hidden
                       className="size-1.5 rounded-full bg-emerald-400"
@@ -102,12 +99,12 @@ const ProjectCard = ({ project }: { project: Project }) => {
                   </span>
                 )}
                 {project.demo && (
-                  <span className="flex items-center gap-1 rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-brand">
+                  <span className="flex items-center gap-1 rounded-full bg-brand/15 px-2.5 py-1 text-brand">
                     <PlayIcon width="11" height="11" aria-hidden />
                     Demo video
                   </span>
                 )}
-                <span className="rounded-full border border-foreground/15 px-2.5 py-1 text-foreground/65">
+                <span className="rounded-full bg-foreground/10 px-2.5 py-1 text-foreground/70">
                   {project.year}
                 </span>
               </span>
@@ -130,7 +127,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-md bg-foreground/5 px-2 py-1 text-xs text-foreground/75 ring-1 ring-foreground/10"
+                  className="rounded-md bg-foreground/10 px-2 py-1 text-xs text-foreground/80"
                 >
                   {tag}
                 </li>
@@ -157,7 +154,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
       <Dialog.Content
         maxWidth="680px"
-        className="relative border border-foreground/10 bg-background! text-foreground"
+        className="relative bg-surface! text-foreground shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]!"
       >
         <Dialog.Close>
           <button
@@ -184,11 +181,11 @@ const ProjectCard = ({ project }: { project: Project }) => {
         </div>
 
         <ul className="mt-5 flex flex-wrap gap-2 text-sm text-foreground/75">
-          <li className="flex items-center gap-1.5 rounded-full border border-foreground/15 px-3 py-1">
+          <li className="flex items-center gap-1.5 rounded-full bg-foreground/10 px-3 py-1">
             <CalendarIcon width="13" height="13" aria-hidden />
             {project.year}
           </li>
-          <li className="flex items-center gap-1.5 rounded-full border border-foreground/15 px-3 py-1">
+          <li className="flex items-center gap-1.5 rounded-full bg-foreground/10 px-3 py-1">
             <PersonIcon width="13" height="13" aria-hidden />
             {project.team ?? kindLabel[project.kind]}
           </li>
@@ -202,7 +199,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
             preload="none"
             playsInline
             poster={project.demo.poster}
-            className="mt-5 aspect-video w-full rounded-xl bg-black ring-1 ring-foreground/10"
+            className="mt-5 aspect-video w-full rounded-xl bg-black shadow-lg shadow-black/40"
           >
             <source src={project.demo.video} type="video/mp4" />
             Your browser can&apos;t play this video.{" "}
@@ -220,7 +217,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open the live ${project.title} site`}
-            className="group relative mt-5 block aspect-video overflow-hidden rounded-xl ring-1 ring-foreground/10"
+            className="group relative mt-5 block aspect-video overflow-hidden rounded-xl shadow-lg shadow-black/40"
           >
             <Image
               src={project.image}
@@ -271,7 +268,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
         {/* What I personally built, for team projects */}
         {project.contributions && (
-          <div className="mt-7 rounded-xl border border-brand/25 bg-brand/5 p-5">
+          <div className="mt-7 rounded-xl bg-brand/10 p-5">
             <h4 className="text-sm font-semibold tracking-wider text-brand uppercase">
               My contributions
             </h4>
@@ -330,7 +327,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md bg-brand/10 px-2 py-1 text-xs text-brand ring-1 ring-brand/20"
+                    className="rounded-md bg-brand/15 px-2 py-1 text-xs text-brand"
                   >
                     {item}
                   </span>

@@ -65,7 +65,7 @@ const Hero = () => {
         {/* Text (below the picture on mobile, on the left on desktop) */}
         <div className="order-2 flex min-w-0 flex-col items-center pb-16 text-center md:order-1 md:items-start md:py-16 md:text-left">
           {/* Small label */}
-          <p className="rounded-full border border-brand/30 bg-brand/10 px-4 py-1 text-sm font-medium text-brand">
+          <p className="rounded-full bg-brand/15 px-4 py-1 text-sm font-medium text-brand">
             Software Developer
           </p>
 
@@ -130,7 +130,7 @@ const Hero = () => {
               {topSkills.map((skill) => (
                 <li
                   key={skill.name}
-                  className="flex items-center gap-2 rounded-lg border border-foreground/10 bg-surface/60 px-3 py-1 text-sm text-foreground/80"
+                  className="flex items-center gap-2 rounded-lg bg-surface/70 px-3 py-1 shadow-md shadow-black/30 text-sm text-foreground/80"
                 >
                   {skill.name}
                   <Stars count={skill.stars} className="text-[10px]" />
@@ -153,7 +153,7 @@ const Hero = () => {
                 <a
                   href="/resume.pdf"
                   download
-                  className="flex items-center justify-center gap-2 rounded-xl border border-foreground/20 px-6 py-3 font-medium transition-colors hover:border-brand/50 hover:bg-brand/5"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-foreground/10 px-6 py-3 font-medium transition-colors hover:bg-foreground/15"
                 >
                   <DownloadIcon width="16" height="16" />
                   Download Résumé
@@ -161,7 +161,7 @@ const Hero = () => {
               ) : (
                 <a
                   href="#contact"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-foreground/20 px-6 py-3 font-medium transition-colors hover:border-brand/50 hover:bg-brand/5"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-foreground/10 px-6 py-3 font-medium transition-colors hover:bg-foreground/15"
                 >
                   Get in touch
                 </a>
@@ -180,7 +180,7 @@ const Hero = () => {
                       target: "_blank",
                       rel: "noopener noreferrer",
                     })}
-                    className="flex size-11 items-center justify-center rounded-xl border border-foreground/15 text-foreground/80 transition-colors hover:border-brand/50 hover:bg-brand/10 hover:text-brand"
+                    className="flex size-11 items-center justify-center rounded-xl bg-foreground/10 text-foreground/80 transition-colors hover:bg-brand/15 hover:text-brand"
                   >
                     <Icon width="18" height="18" aria-hidden />
                   </a>

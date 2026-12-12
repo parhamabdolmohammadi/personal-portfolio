@@ -28,7 +28,7 @@ const AboutPage = () => {
             aria-hidden
             className="absolute -inset-4 -z-10 rounded-full bg-brand/20 blur-2xl"
           />
-          <div className="size-full overflow-hidden rounded-full ring-4 ring-brand/30 shadow-lg">
+          <div className="size-full overflow-hidden rounded-full shadow-[0_0_40px_-8px] shadow-brand/50">
             <Image
               src={aboutPhoto}
               alt="Parham Abdolmohammadi"
@@ -71,7 +71,7 @@ const AboutPage = () => {
             {facts.map((fact) => (
               <div
                 key={fact.label}
-                className="rounded-xl border border-foreground/10 bg-surface/50 p-4"
+                className="rounded-xl bg-surface/60 p-4 shadow-lg shadow-black/30"
               >
                 <dt className="text-xs font-medium tracking-wider text-foreground/50 uppercase">
                   {fact.label}

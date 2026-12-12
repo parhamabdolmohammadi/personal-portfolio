@@ -27,7 +27,7 @@ const Skills = () => {
           {skillGroups.map((group) => (
             <details
               key={group.title}
-              className={`skill-card group @container rounded-2xl border border-foreground/10 bg-surface/50 transition-colors hover:border-brand/30 open:border-brand/30 ${
+              className={`skill-card group @container rounded-2xl bg-surface/60 shadow-lg shadow-black/30 transition-[background-color,box-shadow] hover:bg-surface hover:shadow-xl hover:shadow-brand/15 open:bg-surface open:shadow-brand/15 ${
                 group.span ?? ""
               }`}
             >

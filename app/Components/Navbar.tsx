@@ -181,7 +181,7 @@ const MobileMenu = () => {
             type="button"
             aria-label="Close menu"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2 rounded-xl border border-foreground/15 px-4 py-2 font-medium transition-colors hover:bg-foreground/5"
+            className="flex items-center gap-2 rounded-xl bg-foreground/10 px-4 py-2 font-medium transition-colors hover:bg-foreground/15"
           >
             <Cross1Icon width="14" height="14" />
             Close
@@ -198,12 +198,12 @@ const MobileMenu = () => {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`rounded-xl border px-4 text-center transition-colors ${
+                className={`rounded-xl px-4 text-center transition-colors ${
                   isFirst ? "col-span-2 py-6" : "py-4"
                 } ${
                   isActive
-                    ? "border-foreground/40 bg-foreground/10"
-                    : "border-foreground/15 hover:bg-foreground/5"
+                    ? "bg-brand/15 text-brand"
+                    : "bg-foreground/5 hover:bg-foreground/10"
                 }`}
               >
                 <Flex direction="column" gap="1">

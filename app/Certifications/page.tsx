@@ -114,7 +114,7 @@ const CertificationsPage = () => {
                   <li key={group.title}>
                     <a
                       href={`#${slug(group.title)}`}
-                      className="block rounded-full border border-foreground/15 px-3 py-1 text-sm text-foreground/75 transition-colors hover:border-brand/50 hover:bg-brand/10 hover:text-brand"
+                      className="block rounded-full bg-foreground/10 px-3 py-1 text-sm text-foreground/80 transition-colors hover:bg-brand/15 hover:text-brand"
                     >
                       {group.title}
                     </a>
@@ -133,7 +133,7 @@ const CertificationsPage = () => {
             {heroStack.map((file, i) => (
               <div
                 key={file}
-                className={`absolute top-1/2 left-1/2 aspect-720/565 w-[68%] overflow-hidden rounded-xl shadow-2xl ring-1 shadow-black/50 ring-white/10 ${fanned[i]}`}
+                className={`absolute top-1/2 left-1/2 aspect-720/565 w-[68%] overflow-hidden rounded-xl shadow-2xl shadow-black/60 ${fanned[i]}`}
               >
                 <Image
                   src={previewOf(file)}
@@ -150,11 +150,11 @@ const CertificationsPage = () => {
         {/* Featured: BCIT diploma */}
         <section
           aria-labelledby="education"
-          className="relative mt-20 overflow-hidden rounded-3xl bg-linear-to-r from-logo-from to-logo-to p-px shadow-[0_0_40px_-12px] shadow-logo-to/50"
+          className="relative mt-20 overflow-hidden rounded-3xl bg-linear-to-br from-brand/25 via-surface/80 to-surface/60 shadow-xl shadow-black/40"
         >
-          <div className="flex flex-col gap-6 rounded-[calc(1.5rem-1px)] bg-background/95 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
             {/* Diploma picture (signatures blurred in this copy) */}
-            <div className="relative mx-auto aspect-3/4 w-48 shrink-0 overflow-hidden rounded-lg shadow-lg ring-1 ring-foreground/10 md:mx-0 md:w-40 lg:w-48">
+            <div className="relative mx-auto aspect-3/4 w-48 shrink-0 overflow-hidden rounded-lg shadow-lg shadow-black/40 md:mx-0 md:w-40 lg:w-48">
               <Image
                 src="/certificates/previews/bcit-diploma.webp"
                 alt="BCIT diploma awarded to Parham Abdolmohammadi"
@@ -188,7 +188,7 @@ const CertificationsPage = () => {
                 <dt className="sr-only">Honours</dt>
                 <dd>{education.honours}</dd>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-foreground/20 px-4 py-2.5 font-medium">
+              <div className="flex items-center gap-2 rounded-xl bg-foreground/10 px-4 py-2.5 font-medium">
                 <CalendarIcon width="14" height="14" aria-hidden />
                 <dt>Graduated</dt>
                 <dd>
@@ -204,16 +204,16 @@ const CertificationsPage = () => {
         {/* Featured: AWS professional certification */}
         <section
           aria-labelledby="aws-cert"
-          className="relative mt-6 overflow-hidden rounded-3xl bg-linear-to-r from-logo-from to-logo-to p-px shadow-[0_0_40px_-12px] shadow-logo-to/50"
+          className="relative mt-6 overflow-hidden rounded-3xl bg-linear-to-br from-brand/25 via-surface/80 to-surface/60 shadow-xl shadow-black/40"
         >
-          <div className="flex flex-col gap-6 rounded-[calc(1.5rem-1px)] bg-background/95 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
             {/* Certificate picture (opens the PDF) */}
             <a
               href={`/certificates/${aws.file}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open the AWS certificate"
-              className="group relative aspect-720/556 w-full shrink-0 overflow-hidden rounded-xl ring-1 ring-foreground/10 md:w-56 lg:w-64"
+              className="group relative aspect-720/556 w-full shrink-0 overflow-hidden rounded-xl shadow-lg shadow-black/40 md:w-56 lg:w-64"
             >
               <Image
                 src={previewOf(aws.file)}
@@ -280,7 +280,7 @@ const CertificationsPage = () => {
                 href={aws.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl border border-foreground/20 px-5 py-2.5 font-medium transition-colors hover:border-brand/50 hover:bg-brand/5"
+                className="flex items-center justify-center gap-2 rounded-xl bg-foreground/10 px-5 py-2.5 font-medium transition-colors hover:bg-foreground/15"
               >
                 Verify on AWS
                 <ExternalLinkIcon width="14" height="14" aria-hidden />
@@ -320,10 +320,10 @@ const CertificationsPage = () => {
                       href={`/certificates/${cert.file}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex h-full flex-col rounded-2xl border border-foreground/10 bg-surface/50 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-brand/5"
+                      className="group flex h-full flex-col rounded-2xl bg-surface/60 p-4 shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-1 hover:bg-surface hover:shadow-xl hover:shadow-brand/15"
                     >
                       {/* Certificate picture, zooms in slightly on hover */}
-                      <div className="relative aspect-720/565 overflow-hidden rounded-xl bg-white/5 ring-1 ring-foreground/10">
+                      <div className="relative aspect-720/565 overflow-hidden rounded-xl bg-white/5 shadow-md shadow-black/30">
                         <Image
                           src={previewOf(cert.file)}
                           alt=""
