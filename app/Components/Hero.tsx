@@ -64,13 +64,8 @@ const Hero = () => {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-12 sm:pt-16 md:grid-cols-2 md:gap-12 md:pt-12">
         {/* Text (below the picture on mobile, on the left on desktop) */}
         <div className="order-2 flex min-w-0 flex-col items-center pb-16 text-center md:order-1 md:items-start md:py-16 md:text-left">
-          {/* Small label */}
-          <p className="rounded-full bg-brand/15 px-4 py-1 text-sm font-medium text-brand">
-            Software Developer
-          </p>
-
           {/* Name */}
-          <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
             Hi, I&apos;m{" "}
             <span className="bg-linear-to-r from-logo-from to-logo-to bg-clip-text text-transparent">
               Parham Abdolmohammadi

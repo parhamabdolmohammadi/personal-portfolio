@@ -280,6 +280,7 @@ export const projects: Project[] = [
     year: "2025",
     kind: "Team",
     team: "BCIT ISSP for Conscious Connection",
+    image: "/projects/ai-dating-app.webp", // illustration, not a screenshot
     category: "Full-stack web app · Machine learning",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Flask", "Keras", "AWS"],
     steps: {
@@ -496,7 +497,27 @@ export const projects: Project[] = [
   },
 ];
 
-// Projects with a live demo first; each group keeps its newest-first order.
+// The order projects are shown in, on the Projects page and the Home slider.
+// A project missing from this list goes at the end.
+const displayOrder = [
+  "career-pathways", // GigsUp (hidden, employer link only)
+  "ai-dating-app", // Conscious Connection (hidden, employer link only)
+  "roborental",
+  "game-discovery",
+  "helpdesk",
+  "issue-tracker",
+  "insurance-claims",
+  "abalone-ai",
+  "bestreads",
+  "er-wait-times",
+  "finance-tracker",
+];
+
+const rank = (slug: string) => {
+  const index = displayOrder.indexOf(slug);
+  return index === -1 ? displayOrder.length : index;
+};
+
 export const orderedProjects = [...projects].sort(
-  (a, b) => Number(Boolean(b.live)) - Number(Boolean(a.live)),
+  (a, b) => rank(a.slug) - rank(b.slug),
 );
