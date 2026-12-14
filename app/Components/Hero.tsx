@@ -11,6 +11,7 @@ import {
   ReaderIcon,
 } from "@radix-ui/react-icons";
 import ParticlePortrait from "./ParticlePortrait";
+import VisitCounter from "./VisitCounter";
 import { contact } from "./contactData";
 
 // What you do, shown under your name.
@@ -163,6 +164,9 @@ const Hero = () => {
               ))}
             </ul>
           </div>
+
+          {/* Eye icon with the number of visits */}
+          <VisitCounter className="mt-6 justify-center md:justify-start" />
         </div>
 
         {/* Picture (on top on mobile, on the right on desktop). Its width
