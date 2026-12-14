@@ -1,11 +1,8 @@
-// All skills and their star ratings (out of 5), used by the Skills
-// section and the hero. Mark a skill `top: true` to show it in the hero.
+// All skills and their star ratings (out of 5), used by the Skills section.
 
 export type RatedSkill = {
   name: string;
   stars: number;
-  /** Also show this skill in the hero's "Top skills" row. */
-  top?: boolean;
 };
 
 export type SkillGroup = {
@@ -25,8 +22,8 @@ export const skillGroups: SkillGroup[] = [
     title: "Languages",
     stars: 4,
     rated: [
-      { name: "SQL", stars: 4, top: true },
-      { name: "Python", stars: 4, top: true },
+      { name: "SQL", stars: 4 },
+      { name: "Python", stars: 4 },
       { name: "JavaScript", stars: 3 },
       { name: "TypeScript", stars: 3 },
       { name: "Java", stars: 3 },
@@ -43,8 +40,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "CSS Grid", stars: 5 },
       { name: "Flexbox", stars: 5 },
       { name: "Responsive UI", stars: 5 },
-      { name: "React", stars: 4, top: true },
-      { name: "Next.js", stars: 4, top: true },
+      { name: "React", stars: 4 },
+      { name: "Next.js", stars: 4 },
       { name: "HTML", stars: 4 },
       { name: "CSS", stars: 4 },
       { name: "Bootstrap", stars: 3 },
@@ -57,9 +54,9 @@ export const skillGroups: SkillGroup[] = [
     title: "Backend & APIs",
     stars: 4,
     rated: [
-      { name: "REST APIs", stars: 4, top: true },
-      { name: "Microservices", stars: 4, top: true },
-      { name: "Node.js", stars: 3.5, top: true },
+      { name: "REST APIs", stars: 4 },
+      { name: "Microservices", stars: 4 },
+      { name: "Node.js", stars: 3.5 },
       { name: "Express.js", stars: 3 },
       { name: "API Gateway", stars: 3 },
       { name: "Zod", stars: 3 },
@@ -84,7 +81,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Databases & ORM",
     stars: 4,
     rated: [
-      { name: "PostgreSQL", stars: 4, top: true },
+      { name: "PostgreSQL", stars: 4 },
       { name: "MongoDB", stars: 4 },
       { name: "Firebase", stars: 3 },
       { name: "Neon", stars: 3 },
@@ -165,9 +162,3 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ];
-
-/** Skills marked `top`, strongest first, for the hero. */
-export const topSkills: RatedSkill[] = skillGroups
-  .flatMap((group) => group.rated)
-  .filter((skill) => skill.top)
-  .sort((a, b) => b.stars - a.stars);

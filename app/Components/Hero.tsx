@@ -11,9 +11,7 @@ import {
   ReaderIcon,
 } from "@radix-ui/react-icons";
 import ParticlePortrait from "./ParticlePortrait";
-import Stars from "./Stars";
 import { contact } from "./contactData";
-import { topSkills } from "./skillsData";
 
 // What you do, shown under your name.
 const roles = ["Junior Full-Stack Developer", "Machine Learning"];
@@ -115,24 +113,6 @@ const Hero = () => {
               </li>
             ))}
           </ul>
-
-          {/* Top skills (marked `top: true` in skillsData.ts) */}
-          <div className="mt-7 flex w-full flex-col items-center gap-3 md:items-start">
-            <p className="text-xs font-medium tracking-widest text-foreground/50 uppercase">
-              Top skills
-            </p>
-            <ul className="flex max-w-xl flex-wrap justify-center gap-2 md:justify-start">
-              {topSkills.map((skill) => (
-                <li
-                  key={skill.name}
-                  className="flex items-center gap-2 rounded-lg bg-surface/70 px-3 py-1 shadow-md shadow-black/30 text-sm text-foreground/80"
-                >
-                  {skill.name}
-                  <Stars count={skill.stars} className="text-[10px]" />
-                </li>
-              ))}
-            </ul>
-          </div>
 
           {/* Buttons + social icons */}
           <div className="mt-9 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row md:items-center">
