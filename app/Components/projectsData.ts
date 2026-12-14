@@ -384,6 +384,7 @@ export const projects: Project[] = [
     summary:
       "An interactive version of the Abalone board game with an AI opponent built on heuristic search. Game logic and AI run in C++ for speed, connected with pybind11 to a PyQt5 desktop interface.",
     year: "2025",
+    image: "/projects/abalone-ai.webp",
     kind: "Team",
     team: "BCIT team project",
     category: "Desktop game · AI",
