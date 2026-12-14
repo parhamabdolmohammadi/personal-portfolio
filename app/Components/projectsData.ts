@@ -76,8 +76,8 @@ export const projects: Project[] = [
       },
     ],
     repo: gh("HelpDesk"),
-    // Railway says "Application not found" right now; uncomment when it's back up.
-    // live: "https://helpdesk-production-15cc.up.railway.app/",
+    live: "https://helpdesk-m8zi.onrender.com/",
+    image: "/projects/helpdesk.webp",
     featured: true,
   },
   {
