@@ -2,9 +2,7 @@
 
 My personal portfolio site, live at **[www.parhamabdo.com](https://www.parhamabdo.com)**.
 
-It shows my projects, certificates, skills and contact details. A private
-"employer mode", opened with a secret link, also shows content that regular
-visitors don't see.
+It shows my projects, certificates, skills and contact details. 
 
 ## Features
 
